@@ -31,7 +31,7 @@ This project demonstrates best practices in web performance optimization and aut
 
 ### Application Features
 
-- ✅ **Articles Listing Page** (`/articles`) - Display 30+ news articles with cards
+- ✅ **Articles Listing Page** (`/articles`) - Display 21 curated news cards
 - ✅ **Article Detail Page** (`/article/:id`) - Full article content with metadata
 - ✅ **Search Functionality** - Client-side search on articles listing page
 - ✅ **Search Results Page** (`/search`) - Dedicated page for search results
@@ -66,7 +66,7 @@ news-portal-performance-audit/
 │   │   ├── ArticleDetailPage.jsx     # Individual article detail page
 │   │   └── SearchPage.jsx            # Search results page
 │   ├── data/
-│   │   └── articles.js               # Mock article data (30 articles)
+│   │   └── articles.js               # Mock article data (21 featured articles)
 │   ├── styles/
 │   │   └── index.css                 # Global styles (optimized for performance)
 │   ├── App.jsx                       # Main App component with routing
@@ -103,10 +103,16 @@ Use these commands to set up, start, and test the project:
 ```bash
 npm install
 npm run start
-npm run test:performance
+npm run test:all
 ```
 
-The following command will install all dependencies, build the application, start the server, and run the performance tests:
+The following command runs the full validation suite in one go:
+
+```bash
+npm install && npm run test:all
+```
+
+If you prefer the production server flow manually, use:
 
 ```bash
 npm install && npm run build && npm run serve &
@@ -115,7 +121,7 @@ npm install && npm run build && npm run serve &
 Then run performance tests (in a new terminal, or wait for server to fully start):
 
 ```bash
-sleep 5 && npm run test:performance
+npm run test:performance
 ```
 
 **Or use the combined approach:**

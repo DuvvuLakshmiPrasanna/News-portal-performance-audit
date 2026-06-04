@@ -22,7 +22,8 @@ async function runLighthouseTest() {
       args: ['--no-sandbox', '--disable-setuid-sandbox']
     })
 
-    const appUrl = 'http://localhost:3000/articles'
+    const serverPort = process.env.PORT || 3000
+    const appUrl = `http://localhost:${serverPort}/articles`
 
     // Navigate to the page
     const page = await browser.newPage()
@@ -30,11 +31,11 @@ async function runLighthouseTest() {
 
     // Get the browser port for Lighthouse
     const wsEndpoint = browser.wsEndpoint()
-    const port = new URL(wsEndpoint).port
+    const browserPort = new URL(wsEndpoint).port
 
     // Run Lighthouse audit
     const { lhr } = await lighthouse(appUrl, {
-      port: port,
+      port: browserPort,
       output: 'json',
       logLevel: 'info',
       emulatedFormFactor: 'desktop',

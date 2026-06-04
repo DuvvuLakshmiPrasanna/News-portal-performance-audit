@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/News-portal-performance-audit/',
+  base: process.env.NODE_ENV === 'production' ? '/News-portal-performance-audit/' : '/',
   plugins: [react()],
   build: {
     target: 'esnext',

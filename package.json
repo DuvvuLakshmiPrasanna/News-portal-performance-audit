@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "start": "npm run build && npm run serve",
     "serve": "node server.js",
-    "test:performance": "node tests/performance/lighthouse-articles.test.js && node tests/performance/lighthouse-detail.test.js && node tests/performance/lighthouse-search.test.js",
+    "test:performance": "node tests/run-performance-tests.js",
     "test:requirements": "node tests/requirements-check.js",
     "test:all": "npm run test:requirements && npm run test:performance"
   },
